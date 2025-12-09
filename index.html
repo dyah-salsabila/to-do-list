@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do list</title>
+    <style>
+       /* hallo */
+       
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', cursive;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f3e5f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 235, 246, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(236, 129, 178, 0.3);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 192, 203, 0.6);
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #ec4899;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        #taskInput {
+            flex: 1;
+            padding: 15px;
+            border: 3px solid #ffb6c1;
+            border-radius: 25px;
+            font-family: 'Nunito', cursive;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.9);
+            color: #ec4899;
+            text-align: center;
+        }
+        
+        #taskInput::placeholder {
+            color: #f8bbd9;
+            font-style: italic;
+        }
+        
+        .btn {
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 105, 180, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-clear {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 12px 20px;
+            font-size: 1em;
+        }
+        
+        .todo-list {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .todo-item {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 10px 0;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 5px solid #ff69b4;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .todo-item.completed {
+            opacity: 0.7;
+            background: rgba(255, 182, 193, 0.6);
+            border-left-color: #ff1493;
+            transform: scale(0.98);
+        }
+        
+        .todo-item.completed .task-text {
+            text-decoration: line-through;
+            color: #f8bbd9;
+        }
+        
+        .task-checkbox {
+            width: 25px;
+            height: 25px;
+            accent-color: #ff69b4;
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        
+        .task-text {
+            flex: 1;
+            font-family: 'Nunito', cursive;
+            font-size: 1.2em;
+            color: #ec4899;
+            font-weight: 500;
+        }
+        
+        .delete-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            padding: 10px 15px;
+            font-size: 0.9em;
+            min-width: 50px;
+        }
+        
+        .stats {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 192, 203, 0.3);
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            color: #ec4899;
+            font-size: 1.1em;
+        }
+        
+        .empty-state {
+            color: #f8bbd9;
+            font-style: italic;
+            margin: 40px 0;
+            font-size: 1.2em;
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2em; }
+            .input-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 To Do List! 📋</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Tulis tugasmu di sini ">
+                <button class="btn" onclick="addTask()">Tambah (◍•ᴗ•◍)</button>
+            </div>
+
+        </div>
+        
+        <ul class="todo-list" id="todoList">
+            <div class="empty-state" id="emptyState"></div>
+        </ul>
+        
+        <div class="stats" id="stats">Tugas Selesai: 0 dari 0 ✧(｡•̀ᴗ-)✧</div>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('pinkTodoTasks')) || [];
+        
+        const taskInput = document.getElementById('taskInput');
+        const todoList = document.getElementById('todoList');
+        const emptyState = document.getElementById('emptyState');
+        const stats = document.getElementById('stats');
+        
+        // Enter key support
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addTask();
+        });
+        
+        function saveTasks() {
+            localStorage.setItem('pinkTodoTasks', JSON.stringify(tasks));
+        }
+        
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (text === '') return;
+            
+            tasks.unshift({
+                id: Date.now(),
+                text: text,
+                completed: false
+            });
+            
+            taskInput.value = '';
+            renderTasks();
+            saveTasks();
+        }
+        
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+                saveTasks();
+            }
+        }
+        
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+            saveTasks();
+        }        
+        
+        function renderTasks() {
+            todoList.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                emptyState.style.display = 'block';
+                stats.textContent = 'Tugas Selesai: 0 dari 0 ✧(｡•̀ᴗ-)✧`';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${task.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
+                           onchange="toggleTask(${task.id})">
+                    <span class="task-text">${task.text}</span>
+                    <button class="btn delete-btn" onclick="deleteTask(${task.id})">Hapus ;-;</button>
+                `;
+                todoList.appendChild(li);
+            });
+            
+            const completedCount = tasks.filter(t => t.completed).length;
+            stats.textContent = `Tugas Selesai: ${completedCount} dari ${tasks.length} ✧(｡•̀ᴗ-)✧`;
+        }
+        
+        // Initial render
+        renderTasks();
+    </script>
+</body>
+</html>
